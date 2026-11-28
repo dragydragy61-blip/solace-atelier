@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-alabaster: #FAF9F7;
+  --color-limestone: #F2F1ED;
+  --color-graphite: #141413;
+  --color-stone-ink: #63615C;
+  --color-rule: #E4E2DC;
+  --color-pine: #1F2E25;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF9F7;
+    color: #141413;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    font-weight: 400;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback (Emil Kowalski design-engineering principle) */
+.pressable {
+  transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Hover image scale gated behind fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  .lookbook-card:hover .lookbook-img {
+    transform: scale(1.025);
+  }
+}
+
+.lookbook-img {
+  transition: transform 420ms var(--ease-out), opacity 320ms var(--ease-out);
+}
+
+/* Drawer & Modal entry using @starting-style / clean keyframes without scale(0) */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerEnterRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 260ms var(--ease-drawer) both;
+}
+
+.animate-drawer-right {
+  animation: drawerEnterRight 340ms var(--ease-drawer) both;
+}
+
+.animate-toast-enter {
+  animation: toastEnter 260ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-enter,
+  .animate-drawer-right,
+  .animate-toast-enter {
+    animation-duration: 1ms;
+  }
+  .pressable,
+  .lookbook-img {
+    transition-duration: 1ms;
+  }
+}
+
+/* Architectural range sliders (dark & light variants) */
+input[type="range"].monograph-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 36px;
+}
+
+input[type="range"].monograph-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(20, 20, 19, 0.28);
+}
+
+input[type="range"].monograph-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8.5px;
+  border-radius: 2px;
+  background: #141413;
+  border: 1px solid #FAF9F7;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+input[type="range"].monograph-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #1F2E25;
+}
+
+input[type="range"].monograph-range::-moz-range-track {
+  height: 1px;
+  background: rgba(20, 20, 19, 0.28);
+}
+
+input[type="range"].monograph-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #141413;
+  border: 1px solid #FAF9F7;
+}
+
+input[type="range"].monograph-range-dark {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 36px;
+}
+
+input[type="range"].monograph-range-dark::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(250, 249, 247, 0.28);
+}
+
+input[type="range"].monograph-range-dark::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8.5px;
+  border-radius: 2px;
+  background: #FAF9F7;
+  border: 1px solid #141413;
+  transition: transform 160ms var(--ease-out);
+}
+
+input[type="range"].monograph-range-dark:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].monograph-range-dark::-moz-range-track {
+  height: 1px;
+  background: rgba(250, 249, 247, 0.28);
+}
+
+input[type="range"].monograph-range-dark::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #FAF9F7;
+  border: 1px solid #141413;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
